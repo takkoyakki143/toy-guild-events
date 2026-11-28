@@ -3,7 +3,7 @@
 //    Project Settings → API Keys / Data API
 // =====================================================
 window.APP_CONFIG = {
-  SUPABASE_URL: "https://lqznlqokvjoqshfhssit.supabase.co/rest/v1/",
+  SUPABASE_URL: "https://lqznlqokvjoqshfhssit.supabase.co",
   SUPABASE_KEY: "sb_publishable_YuW_odqcStOtd1n1zgu62A__gp47mCR",
 
   // ② 팀 이미지: images 폴더에 파일을 넣고 파일명을 맞추면 됩니다.
