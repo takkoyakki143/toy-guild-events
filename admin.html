@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>관리자 · 장난감 길드 이벤트</title>
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<!-- 로그인 -->
+<section id="login-view" class="login hidden">
+  <form id="login-form" class="card">
+    <h1>🛠 관리자 로그인</h1>
+    <label>이메일 <input id="login-email" type="email" required autocomplete="username"></label>
+    <label>비밀번호 <input id="login-pw" type="password" required autocomplete="current-password"></label>
+    <button type="submit" class="btn primary">로그인</button>
+    <p id="login-msg" class="msg"></p>
+  </form>
+</section>
+
+<!-- 관리자 화면 -->
+<section id="app-view" class="hidden">
+  <header class="bar">
+    <strong id="title">장난감 길드 이벤트 관리자</strong>
+    <div class="live-ctl">
+      <span>방송 화면:</span>
+      <button class="btn sm" data-live="G1">GAME 01</button>
+      <button class="btn sm" data-live="G2">GAME 02</button>
+      <button class="btn sm" data-live="BRACKET">대진표</button>
+      <a href="live" target="_blank" class="btn sm ghost">방송 화면 열기</a>
+    </div>
+    <span id="rt" class="rt" title="실시간 연결"></span>
+    <button id="logout" class="btn sm ghost">로그아웃</button>
+  </header>
+
+  <nav id="tabs" class="tabs"></nav>
+
+  <div class="grid">
+    <div class="col">
+      <div class="card">
+        <h2>경기 상태</h2>
+        <div id="match-info"></div>
+        <div id="status-actions" class="actions"></div>
+      </div>
+
+      <div class="card" id="bet-card">
+        <h2>베팅 등록</h2>
+        <div id="bet-lock" class="lock hidden"></div>
+        <label class="lbl">① 닉네임</label>
+        <input id="nick" list="nick-list" autocomplete="off" maxlength="30" placeholder="길드원 닉네임">
+        <datalist id="nick-list"></datalist>
+        <label class="lbl">② 팀</label>
+        <div class="team-pick">
+          <button class="btn team-btn pink" data-team="A" id="pick-A">A</button>
+          <button class="btn team-btn sky" data-team="B" id="pick-B">B</button>
+        </div>
+        <label class="lbl">③ 베팅량 (코인)</label>
+        <div id="amounts" class="amounts"></div>
+        <button id="bet-submit" class="btn primary big">등록</button>
+        <p id="bet-msg" class="msg"></p>
+      </div>
+
+      <div class="card" id="winner-card">
+        <h2>승리 팀 / 정산</h2>
+        <div id="winner-area"></div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card">
+        <h2>집계 <small>(관리자 전용)</small></h2>
+        <div id="stats"></div>
+      </div>
+      <div class="card">
+        <h2>베팅 내역 <small id="bet-count"></small></h2>
+        <input id="bet-search" placeholder="닉네임 검색">
+        <div id="bet-list" class="scroll"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>최종 정산표
+      <button id="csv" class="btn sm">CSV 다운로드</button>
+    </h2>
+    <div id="settle" class="scroll"></div>
+  </div>
+
+  <div class="card danger-zone">
+    <h2>테스트용 초기화</h2>
+    <p>모든 베팅과 경기 결과를 지우고 처음 상태로 되돌립니다. 리허설 후 실제 이벤트 전에 한 번 실행하세요.</p>
+    <button id="reset" class="btn danger">전체 초기화</button>
+  </div>
+</section>
+
+<!-- 확인 창 -->
+<div id="modal" class="modal hidden">
+  <div class="modal-box">
+    <div id="modal-body"></div>
+    <div class="modal-btns">
+      <button id="modal-cancel" class="btn">취소 (Esc)</button>
+      <button id="modal-ok" class="btn primary">확인 (Enter)</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

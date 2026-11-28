@@ -1,0 +1,116 @@
+:root {
+  --bg: #E9E1FF;
+  --ink: #3B2C6B;
+  --ink-soft: #7A6AB0;
+  --pink: #FF7EB6;
+  --pink-soft: #FFE3EF;
+  --sky: #4FB6EE;
+  --sky-soft: #DCF1FF;
+  --duck: #FFD95A;
+  --card: #FFFFFF;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #CFC2F5; }
+#stage {
+  position: absolute; left: 50%; top: 50%;
+  width: 1920px; height: 1080px;
+  transform-origin: center center;
+  background:
+    radial-gradient(circle at 20px 20px, rgba(255,255,255,.55) 3px, transparent 4px) 0 0 / 60px 60px,
+    var(--bg);
+  color: var(--ink);
+  font-family: "Gowun Dodum", "Malgun Gothic", system-ui, sans-serif;
+  padding: 30px 70px 36px;
+  display: flex; flex-direction: column;
+}
+.top { display: flex; justify-content: space-between; align-items: center; }
+.brand { display: flex; align-items: center; gap: 18px; }
+.brand-duck { width: 78px; height: 78px; }
+.guild { font-family: "Jua", sans-serif; font-size: 30px; color: var(--ink-soft); }
+.event { font-family: "Jua", sans-serif; font-size: 46px; line-height: 1.1; }
+.conn { width: 16px; height: 16px; border-radius: 50%; background: #bbb; }
+.conn.ok { background: #6BD69A; }
+.conn.bad { background: #FF6B6B; }
+
+#view { flex: 1; display: flex; flex-direction: column; }
+.loading { margin: auto; font-size: 40px; }
+
+.match-head { display: flex; align-items: center; justify-content: center; gap: 24px; margin: 6px 0 22px; }
+.match-head h1 { font-family: "Jua", sans-serif; font-size: 64px; margin: 0; }
+.game-tag {
+  font-family: "Jua", sans-serif; font-size: 30px; color: #fff; background: var(--ink);
+  padding: 6px 20px; border-radius: 999px;
+}
+.status {
+  font-family: "Jua", sans-serif; font-size: 30px; padding: 8px 22px; border-radius: 999px;
+  background: #fff; border: 3px solid var(--ink);
+}
+.status.s-OPEN { background: var(--duck); }
+.status.s-CLOSED { background: #FFC9A8; }
+.status.s-PLAYING { background: #B9F0CF; }
+.status.s-FINISHED { background: var(--ink); color: #fff; }
+
+.teams { display: grid; grid-template-columns: 1fr 160px 1fr; align-items: stretch; gap: 0; flex: 1; min-height: 0; }
+.vs {
+  align-self: center; justify-self: center;
+  font-family: "Jua", sans-serif; font-size: 72px; color: var(--ink);
+  width: 140px; height: 140px; border-radius: 50%; background: var(--duck);
+  display: grid; place-items: center; border: 6px solid #fff;
+}
+.team {
+  position: relative; border-radius: 48px; padding: 20px 30px 22px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border: 8px solid #fff;
+}
+.team.pink { background: var(--pink-soft); }
+.team.sky { background: var(--sky-soft); }
+.team.pink .odds, .pink-t { color: var(--pink); }
+.team.sky .odds, .sky-t { color: var(--sky); }
+.team.won { border-color: var(--duck); box-shadow: 0 0 0 8px rgba(255,217,90,.5); }
+.team.lost { opacity: .45; filter: grayscale(.4); }
+.team-img { width: 170px; height: 170px; object-fit: contain; }
+.team-name { font-family: "Jua", sans-serif; font-size: 56px; line-height: 1.15; margin-top: 4px; }
+.odds-label { font-size: 26px; color: var(--ink-soft); margin-top: 6px; }
+.odds { font-family: "Jua", sans-serif; font-size: 150px; line-height: 1; }
+.odds .x { font-size: 90px; margin-right: 4px; }
+.count { font-size: 34px; }
+.count b { font-family: "Jua", sans-serif; font-size: 52px; }
+.wait-text { font-size: 34px; color: var(--ink-soft); }
+.team.waiting { opacity: .7; }
+.win-badge {
+  position: absolute; top: -30px; left: 50%; transform: translateX(-50%);
+  background: var(--duck); color: var(--ink); font-family: "Jua", sans-serif; font-size: 44px;
+  padding: 4px 34px; border-radius: 999px; border: 5px solid #fff;
+}
+
+.ratio { margin-top: 18px; }
+.ratio-labels { display: flex; justify-content: space-between; align-items: end; font-family: "Jua", sans-serif; }
+.pct { font-size: 48px; }
+.ratio-title { font-size: 28px; color: var(--ink-soft); }
+.bar { height: 44px; border-radius: 999px; overflow: hidden; display: flex; background: #fff; border: 5px solid #fff; }
+.fill-a { background: var(--pink); }
+.fill-b { background: var(--sky); }
+.ratio.empty .bar { justify-content: center; align-items: center; font-size: 24px; color: var(--ink-soft); height: 60px; }
+
+.bottom { display: flex; gap: 16px; align-items: center; margin-top: 18px; }
+.chip { background: #fff; border-radius: 999px; padding: 12px 26px; font-size: 28px; }
+.chip b { font-family: "Jua", sans-serif; font-size: 34px; }
+.mini { margin-left: auto; display: flex; gap: 12px; }
+.mini-m { background: rgba(255,255,255,.7); border-radius: 18px; padding: 8px 18px; font-size: 22px; }
+.mini-m span { color: var(--ink-soft); margin-right: 8px; }
+
+.bracket { flex: 1; display: flex; align-items: center; justify-content: center; gap: 36px; }
+.bk-match { background: #fff; border-radius: 40px; padding: 28px; width: 520px; display: flex; flex-direction: column; gap: 16px; }
+.bk-title { font-family: "Jua", sans-serif; font-size: 34px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.bk-title .status { font-size: 22px; padding: 4px 14px; border-width: 2px; }
+.slot { font-family: "Jua", sans-serif; font-size: 48px; padding: 16px 26px; border-radius: 26px; }
+.slot.pink { background: var(--pink-soft); }
+.slot.sky { background: var(--sky-soft); }
+.slot.won { outline: 6px solid var(--duck); }
+.slot.lost { opacity: .4; }
+.bk-arrow { font-size: 60px; color: var(--ink-soft); }
+.bk-champ { background: #fff; border-radius: 40px; padding: 28px; width: 380px; text-align: center; border: 8px solid var(--duck); }
+.bk-champ .bk-title { justify-content: center; }
+.champ-img { width: 200px; height: 200px; object-fit: contain; }
+.champ-img.dim { opacity: .4; }
+.champ-name { font-family: "Jua", sans-serif; font-size: 64px; }

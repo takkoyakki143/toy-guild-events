@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>장난감 길드 · 방송 화면</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/live.css">
+</head>
+<body>
+<div id="stage">
+  <header class="top">
+    <div class="brand">
+      <img src="images/duck.svg" alt="" class="brand-duck">
+      <div>
+        <div id="guild" class="guild">장난감 길드</div>
+        <div id="event" class="event">이벤트</div>
+      </div>
+    </div>
+    <div id="conn" class="conn" title="실시간 연결 상태"></div>
+  </header>
+  <main id="view"><div class="loading">불러오는 중…</div></main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/live.js"></script>
+</body>
+</html>
